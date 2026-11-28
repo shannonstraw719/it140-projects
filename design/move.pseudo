@@ -1,0 +1,47 @@
+# Project One Move-Between-Rooms Pseudocode
+# Escape from Blackwood Manor
+
+START GAME
+    SET current room TO Entrance Hall
+    SET inventory TO empty list
+    SET game over TO false
+    LOAD room connections and items from game map
+    OUTPUT "Collect all six items before entering the Ritual Chamber."
+    OUTPUT "Commands: go North/South/East/West or get item name."
+
+    WHILE game over is false
+        OUTPUT current room and inventory
+        IF current room contains an item THEN
+            OUTPUT item in current room
+        END IF
+        PROMPT "Enter your command:"
+        INPUT command
+        REMOVE extra spaces and compare command without regard to letter case
+
+        IF command begins with "go " THEN
+            SET direction TO text after "go "
+            IF direction is North, South, East, or West THEN
+                IF current room has an exit in direction THEN
+                    SET current room TO connected room in direction
+                    OUTPUT "You moved to " + current room
+                    IF current room is Ritual Chamber THEN
+                        IF inventory contains all six required items THEN
+                            OUTPUT "You defeated the Shadow Keeper and escaped! You win!"
+                        ELSE
+                            OUTPUT "The Shadow Keeper caught you! Game over."
+                        END IF
+                        SET game over TO true
+                    END IF
+                ELSE
+                    OUTPUT "You cannot go that way."
+                END IF
+            ELSE
+                OUTPUT "Invalid direction. Choose North, South, East, or West."
+            END IF
+        ELSE IF command begins with "get " THEN
+            PERFORM get-item process using current room, inventory, and command
+        ELSE
+            OUTPUT "Invalid command. Enter go direction or get item name."
+        END IF
+    END WHILE
+END GAME

@@ -1,0 +1,41 @@
+# Project One Get-Item Pseudocode
+# Escape from Blackwood Manor
+
+# This process runs inside the shared game loop in move.pseudo.
+# The current room, room items, inventory, and command are shared.
+
+WHILE game is active (shared main loop)
+    OUTPUT current room and inventory
+    IF current room contains an item THEN
+        OUTPUT "You see: " + item in current room
+    END IF
+    PROMPT "Enter your command (get item name or go direction):"
+    INPUT command
+    REMOVE extra spaces and compare command without regard to letter case
+
+    IF command begins with "get " THEN
+        SET requested item TO text after "get "
+        IF requested item is empty THEN
+            OUTPUT "Enter the name of the item you want to get."
+        ELSE IF requested item is already in inventory THEN
+            OUTPUT "You already collected that item."
+        ELSE IF current room contains no item THEN
+            OUTPUT "There is no item to collect in this room."
+        ELSE IF requested item matches item in current room THEN
+            ADD item in current room TO inventory
+            REMOVE item from current room
+            OUTPUT "You collected " + requested item
+            OUTPUT updated inventory
+        ELSE
+            OUTPUT "That item is not in this room."
+        END IF
+        # Return to the shared loop for the next command.
+    ELSE IF command begins with "go " THEN
+        PERFORM movement process
+    ELSE
+        OUTPUT "Invalid command. Enter go direction or get item name."
+    END IF
+END WHILE
+
+# Collecting the sixth item does not end the game.
+# The movement process checks the ending upon entering Ritual Chamber.
